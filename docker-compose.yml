@@ -1,0 +1,18 @@
+version: '3'
+
+services:
+  node-app:
+    container_name: pengadaan-phicos
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "${DEPLOY_PORT}:${DEPLOY_PORT}"
+    env_file:
+      - .env
+    volumes:
+      - .:/usr/src/app
+      - /usr/src/app/node_modules
+
+volumes:
+  node_modules:
