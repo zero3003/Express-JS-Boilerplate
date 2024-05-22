@@ -6,8 +6,9 @@ import profileRouter from './profile.routes';
 const router: Router = express.Router();
 
 router.get('/', (req: Request, res: Response) => {
-    return res.send('Welcome to Pengadaan Backend API');
+    return res.render("pages/index");
 });
+
 router.get('/hai', (req: Request, res: Response) => {
     return res.send('Hai');
 });

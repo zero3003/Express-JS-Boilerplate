@@ -11,12 +11,16 @@ import { db } from './src/config/database';
 import { Model } from 'objection';
 import UserModel from './src/model/user.model';
 import cors from 'cors';
+import path from 'path';
 
 Model.knex(db);
 
 const app: Application = express();
 
 app.use(cors());
+
+app.set("view engine", "ejs");
+app.set('views', path.join(__dirname, 'src/views'));
 
 declare global {
     namespace Express {
