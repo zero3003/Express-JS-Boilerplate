@@ -8,7 +8,7 @@ const CronServices = {
 
             logger.info(`sync data finished at ${dayjs()}`);
         } catch (error: any) {
-            logger.error(`sync data error at looping lpse ${dayjs()} : ${error ?? '-'} \n Stack : ${error?.stack}`);
+            logger.error(`sync data error at ${dayjs()} : ${error ?? '-'} \n Stack : ${error?.stack}`);
         }
     }
 }
