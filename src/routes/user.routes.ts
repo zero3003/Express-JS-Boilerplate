@@ -36,5 +36,11 @@ userRouter.delete('/:userId', [
     param('userId', 'userId must be specified').notEmpty(),
 ], userController.deleteUser);
 
+userRouter.post('/change-password/:userId', [
+    param('userId', 'userId must be specified').notEmpty(),
+    body('old_password', 'old_password must be specified').notEmpty(),
+    body('password', 'password must be specified').notEmpty(),
+], userController.changePassword);
+
 
 export default userRouter;

@@ -189,6 +189,34 @@ const userController = {
 
     changePasswordUser: handleAsync(async (req: Request, res: Response, next: NextFunction) => {
         try {
+            const { old_password, password } = req.body;
+
+            const userData = getUserData(req);
+            const userId = userData.id;
+
+            const checkUser = await userServices.getUserById(userId);
+            if (!checkUser) {
+                return helper.returnFail('User not found!');
+            }
+
+            const comparedPass = await comparePassword(old_password, checkUser.password!);
+            if (!comparedPass) {
+                return helper.returnFail('Old password incorrect!');
+            }
+
+            const user = {
+                password: await hashPassword(password)
+            };
+
+            const result = await UserModel.query().where('id', userId).update(user);
+
+            return helper.returnSuccess(result, 'Processed');
+        } catch (error) {
+            return helper.catchError(error);
+        }
+    }),
+    changePassword: handleAsync(async (req: Request, res: Response, next: NextFunction) => {
+        try {
             const { userId } = req.params;
             const { old_password, password } = req.body;
 
@@ -204,6 +232,32 @@ const userController = {
 
             const user = {
                 password: await hashPassword(password)
+            };
+
+            const result = await UserModel.query().where('id', userId).update(user);
+
+            return helper.returnSuccess(result, 'Processed');
+        } catch (error) {
+            return helper.catchError(error);
+        }
+    }),
+    updatePhotos: handleAsync(async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            if (!req.file) {
+                return helper.returnFail('File not found!');
+            }
+
+            const userData = getUserData(req);
+            const userId = userData.id;
+
+            const checkUser = await userServices.getUserById(userId);
+
+            if (!checkUser) {
+                return helper.returnFail('User not found!');
+            }
+
+            const user = {
+                profile_image: req.file.path
             };
 
             const result = await UserModel.query().where('id', userId).update(user);

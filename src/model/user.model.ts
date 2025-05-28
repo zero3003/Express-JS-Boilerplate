@@ -17,6 +17,7 @@ class UserModel extends softDelete(BaseModel) implements UserInterface {
     is_active!: boolean;
     roles!: RoleInterface[];
     role!: RoleInterface;
+    profile_image?: string;
     created_at?: string | undefined;
     updated_at?: string | undefined;
     deleted_at?: string | undefined;

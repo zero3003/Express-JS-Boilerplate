@@ -22,6 +22,7 @@ app.use(cors());
 app.set("view engine", "ejs");
 app.set('views', path.join(__dirname, 'src/views'));
 app.use(express.static(path.join(__dirname, 'public')));
+app.use('/uploads', express.static('uploads'));
 
 declare global {
     namespace Express {

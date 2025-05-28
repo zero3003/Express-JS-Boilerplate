@@ -26,14 +26,13 @@ $ npm run start
 
 ```bash
 # make migration
-$ npm run migrate:make MigrationName
+$ npm run migration:make MigrationName
 
 # run migration
-$ npm run migration
+$ npm run migration:run
 ```
 
 ## Seeder
-Run it once.
 
 ```bash
 # make seed

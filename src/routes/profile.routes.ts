@@ -2,6 +2,7 @@ import express from "express";
 import userController from "../controller/user.controller";
 import { body, param, query } from 'express-validator';
 import rbac, { verifyJwt } from "../utils/jwt.utils";
+import { uploadProfilePhoto } from "../middleware/upload-profil-photos.middleware";
 
 const profileRouter = express.Router();
 
@@ -22,11 +23,14 @@ profileRouter.put('/', [
 ], userController.updateProfile);
 
 
-profileRouter.post('/change-password/:userId', [
-    param('userId', 'userId must be specified').notEmpty(),
+profileRouter.post('/change-password', [
     body('old_password', 'old_password must be specified').notEmpty(),
     body('password', 'password must be specified').notEmpty(),
 ], userController.changePasswordUser);
+
+profileRouter.post('/update-photos',
+    uploadProfilePhoto.single('file'),
+    userController.updatePhotos);
 
 
 export default profileRouter;
