@@ -45,7 +45,7 @@ $ npm run seed:run
 
 ## API Documentation
 
-You can access the full API documentation at 
+You can access the current API documentation at [ExpressJS Starter Collection](https://documenter.getpostman.com/view/9971202/2sB2qf8yGy)
 
 ## Stay in touch
 
