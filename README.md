@@ -1,11 +1,17 @@
-NODE JS - EXPRESS JS FRAMEWORK
+<h2>
+EXPRESS JS
+</h2>
+
 <img src="https://img.shields.io/badge/Node.js-v20.11.0-blue" alt="Node.js Version" />
 
 ## Description
 
-[ExpressJS](https://expressjs.com) framework TypeScript starter with ObjectionJS ORM and EJS.
+[ExpressJS](https://expressjs.com) framework TypeScript starter with [ObjectionJS ORM](https://vincit.github.io/objection.js/) and [EJS](https://ejs.co).
 
 ## Project setup
+Create .env file using .env.example file.
+
+## Install Dependencies
 
 ```bash
 $ npm install
